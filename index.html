@@ -381,7 +381,7 @@ var modes=[
 {fullName:"Demo Hospital Pharmacy",place:"Lucknow",type:"hospital"},
 {fullName:"Demo Medical Store",place:"Lucknow",type:"retail"}
 ];
-var current=0;
+var current=(function(){try{var p=new URLSearchParams(window.location.search);var d=(p.get("design")||"").toLowerCase(),m=(p.get("mode")||"").toLowerCase();return (d==="2"||d==="retail"||m==="retail"||m==="2")?1:0;}catch(e){return 0;}})();
 var ic={
 pill:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="9" width="18" height="7" rx="3.5" transform="rotate(-40 12 12)"/><path d="m9.5 8.5 5 7"/></svg>',
 drop:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3.5 4.2 6 7.6 6 10.5a6 6 0 1 1-12 0C6 10.6 8.5 7.2 12 3Z"/></svg>',
@@ -459,6 +459,10 @@ applyMode();
 });
 function applyMode(){
 var m=mode(),hosp=isHospital();
+$$(".mode-btn").forEach(function(b,j){
+b.classList.toggle("active",j===current);
+b.setAttribute("aria-pressed",j===current?"true":"false");
+});
 $$("[data-bind='fullName']").forEach(function(el){el.textContent=m.fullName;});
 $$("[data-bind='place']").forEach(function(el){el.textContent=m.place;});
 $$("[data-bind='slug']").forEach(function(el){el.textContent=slugify(m.fullName);});
